@@ -1,7 +1,7 @@
 import requests
 
 
-def response(city: str) -> dict[str: any]:
+def get_city_info(city: str) -> dict[str: any]:
     url = "https://geocoding-api.open-meteo.com/v1/search"
 
     params = {
@@ -11,5 +11,3 @@ def response(city: str) -> dict[str: any]:
     response = requests.get(url, params)
 
     return response.json()["results"][0]
-
-print(response("Tehran"))

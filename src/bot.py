@@ -12,6 +12,8 @@ from telegram.ext import (
     filters
 )
 
+from geo-info import get_city_info
+
 load_dotenv()
 token = os.getenv("TELEGRAM_BOT_TOKEN")
 
@@ -37,6 +39,12 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     await update.message.reply_text(welcome_message)
 
+async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    message = update.message.text
+    print(f"[INFO] Recived message: {message}")
+    city_info = get_city_info(message)
+
+
 
 def main():
     if not token:
@@ -50,7 +58,8 @@ def main():
 
     application.add_handler(CommandHandler("start", start))
 
-
+    application.add_handler(MessageHandler(
+        filters.TEXT & ~filters.COMMAND, handle_message))
     application.run_polling()
 
 
