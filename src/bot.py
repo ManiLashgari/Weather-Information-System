@@ -2,6 +2,13 @@ import os
 
 from dotenv import load_dotenv
 
+from telegram.ext import (
+    ContextTypes,
+    Application,
+    CommandHandler,
+    MessageHandler,
+    filters
+)
 
 load_dotenv()
 token = os.getenv("TELEGRAM_BOT_TOKEN")
@@ -32,4 +39,13 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 def main():
     if not token:
         raise RuntimeError("[ERROR] TELEGRAM_BOT_TOKEN is not set in .env")
-    
+
+    application = (Application.builder()
+                  .token(token)
+                  .build())
+
+    application.add_handler(CommandHandler("start", start))
+
+    print("[INFO] Bot is starting...")
+
+    application.run_polling()
