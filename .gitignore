@@ -3,3 +3,6 @@ temp.py
 
 # APIs & TOKENs
 .env
+
+# cache
+__pycache__/

@@ -12,7 +12,7 @@ from telegram.ext import (
     filters
 )
 
-from geo-info import get_city_info
+from geo_info import get_city_info
 
 load_dotenv()
 token = os.getenv("TELEGRAM_BOT_TOKEN")
@@ -42,7 +42,9 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = update.message.text
     print(f"[INFO] Recived message: {message}")
+    
     city_info = get_city_info(message)
+    print(f"[INFO] City info: {city_info}")
 
 
 
