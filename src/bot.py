@@ -2,6 +2,8 @@ import os
 
 from dotenv import load_dotenv
 
+from telegram import Update
+
 from telegram.ext import (
     ContextTypes,
     Application,
@@ -44,8 +46,13 @@ def main():
                   .token(token)
                   .build())
 
-    application.add_handler(CommandHandler("start", start))
-
     print("[INFO] Bot is starting...")
 
+    application.add_handler(CommandHandler("start", start))
+
+
     application.run_polling()
+
+
+if __name__ == "__main__":
+    main()
